@@ -1,3 +1,4 @@
+import { Stack } from 'expo-router';
 import React, { useState, useEffect, useRef } from 'react';
 import {
   StyleSheet,
@@ -57,7 +58,6 @@ export default function Index() {
           if (yeniSure === 1800) sesCal(require('../assets/30_mins_left.mp3'));
           if (yeniSure === 300) sesCal(require('../assets/5_mins_left.mp3'));
           if (yeniSure === 0) sesCal(require('../assets/finish.mp3'));
-   <Stack.Screen options={{ headerShown: false }} />
           return yeniSure;
         });
       }, 1000);
@@ -70,6 +70,7 @@ export default function Index() {
 
   return (
     <View style={styles.container}>
+      <Stack.Screen options={{ headerShown: false }} />
       {/* Zaman Göstergesi */}
       <View style={styles.timeContainer}>
         <Timedisplay aktifMod={aktifMod} />
